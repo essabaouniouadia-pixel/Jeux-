@@ -1,130 +1,219 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f0e5"><title>Nour — Jeux de réflexion</title>
-<style>
-:root{--bg:#f5f0e5;--paper:#fffdf8;--ink:#214638;--muted:#758278;--line:#dce2d6;--sage:#eaf0e7;--gold:#d8bd7c;--deep:#244b3b;--cream:#eee8da;--red:#a64b3c;--shadow:0 12px 35px #263b2b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}
-header{padding:24px 20px 16px;max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between} .brand{font-family:Georgia,serif;font-size:30px;font-weight:bold;letter-spacing:.3px}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-main{max-width:980px;margin:auto;padding:8px 18px 90px}.hero{padding:24px 4px 20px}.hero h1{font: bold clamp(30px,6vw,46px) Georgia,serif;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.6;margin:0;max-width:650px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 20px}.tab{background:#e9e5d9;color:var(--muted);border-radius:16px;padding:14px 8px;font-weight:750}.tab.active{background:var(--deep);color:white;box-shadow:var(--shadow)}
-.panel{background:var(--paper);border:1px solid #e6dfd0;border-radius:26px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:800}.title{font: bold 27px Georgia,serif;margin:5px 0}.desc{color:var(--muted);line-height:1.55;margin:5px 0 18px}.pill{border-radius:99px;background:var(--sage);padding:8px 12px;color:var(--deep);font-size:13px;font-weight:800}
-select{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:10px 12px;font-weight:650}
-.progress{height:8px;background:#e8e4da;border-radius:20px;overflow:hidden;margin:12px 0 18px}.progress span{display:block;height:100%;background:#7d9d80;width:0;transition:.25s}
-.board{display:grid;gap:5px;max-width:540px;margin:18px auto;touch-action:pan-y;user-select:none}.cell{aspect-ratio:1;border:1.5px solid var(--line);border-radius:11px;background:#f8f8f2;display:grid;place-items:center;font-size:clamp(17px,4vw,25px);font-weight:850;color:var(--ink);position:relative;min-width:0;transition:.12s}.cell.selected{background:#e9d8a9;border-color:#c49c50;transform:scale(.97)}.cell.found{background:#dcebdc;border-color:#87a98a;color:#244b3b}.cell:focus-visible{outline:3px solid var(--gold)}
-.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0}.answer-slot{min-width:62px;background:#f4f0e6;border:1px dashed #cbbd9d;border-radius:12px;padding:10px 12px;text-align:center;font-weight:850;letter-spacing:2px}.answer-slot small{display:block;font-size:10px;color:var(--muted);letter-spacing:0;margin-bottom:4px}
-.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px}.btn{border-radius:13px;padding:12px 17px;font-weight:800;background:var(--deep);color:white}.btn.secondary{background:var(--cream);color:var(--ink)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#f6e8e3;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.status{text-align:center;min-height:26px;color:var(--muted);font-weight:700;margin:12px 0 0}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
-.wordlist{display:flex;flex-direction:column;gap:8px;max-width:550px;margin:14px auto}.wordrow{display:flex;align-items:center;justify-content:space-between;background:#f7f4ec;border-radius:12px;padding:10px 13px}.wordrow strong{letter-spacing:3px}.wordrow small{color:var(--muted)}
-.cross-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.8fr);gap:18px;align-items:start}.crossgrid{display:grid;gap:3px;max-width:430px;margin:auto}.crosscell{aspect-ratio:1;position:relative;background:#fff;border:1px solid #cbd4c8;border-radius:5px;min-width:0}.crosscell.block{background:#294b3c;border-color:#294b3c}.crosscell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:850;font-size:clamp(14px,3vw,21px);color:var(--ink);padding:0;outline:0}.crosscell.active{background:#ead9ad}.num{position:absolute;top:1px;left:3px;font-size:8px;color:#778477;pointer-events:none}
-.clues{background:#f7f4ec;border-radius:15px;padding:13px}.clues h3{margin:5px 0 10px;font-size:14px}.clue{font-size:13px;line-height:1.4;padding:8px 0;border-top:1px solid #e6e0d4;color:#52675b;cursor:pointer}.clue.active{color:var(--ink);font-weight:850}
-.wordsearch-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.color-choice{width:28px;height:28px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #b8c2b5}.color-choice.active{outline:3px solid var(--deep)}
-.footer{text-align:center;color:#8a958b;font-size:12px;padding:22px}
-.hidden{display:none!important}
-@media(max-width:650px){header{padding:18px 18px 8px}.cross-wrap{grid-template-columns:1fr}.clues{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.clues h3{grid-column:1/-1}.tab{font-size:12px}.panel{border-radius:21px}.cell{border-radius:8px}}
-</style><link rel="manifest" href="./manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#244638">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nour">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Nour — Jeux islamiques</title>
+<style>
+:root{--bg:#f4efe4;--paper:#fffdf8;--ink:#234638;--muted:#758278;--line:#dce2d6;--sage:#eaf0e7;--gold:#d8bd7c;--deep:#244638;--cream:#eee8da;--red:#a64b3c;--shadow:0 12px 35px #263b2b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}
+header{padding:22px 18px 14px;max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font: bold 32px Georgia,serif}.tag{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}.level{background:#e8dfca;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:850;letter-spacing:1px}
+main{max-width:1000px;margin:auto;padding:8px 16px 90px}.hero{padding:18px 4px 20px}.hero h1{font:bold clamp(29px,6vw,43px) Georgia,serif;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.55;margin:0;max-width:720px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}.tab{background:#e9e5d9;color:var(--muted);border-radius:14px;padding:13px 6px;font-weight:800;font-size:13px}.tab.active{background:var(--deep);color:#fff}
+.panel{background:var(--paper);border:1px solid #e6dfd0;border-radius:24px;padding:clamp(15px,3vw,26px);box-shadow:var(--shadow)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:850}.title{font:bold 27px Georgia,serif;margin:5px 0}.desc{color:var(--muted);line-height:1.55;margin:5px 0 16px}.pill{border-radius:99px;background:var(--sage);padding:8px 12px;color:var(--deep);font-size:12px;font-weight:800}
+select{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:10px 12px;font-weight:700;max-width:100%}.progress{height:8px;background:#e8e4da;border-radius:20px;overflow:hidden;margin:12px 0 16px}.progress span{display:block;height:100%;background:#7d9d80;width:0;transition:.2s}
+.board{display:grid;gap:6px;max-width:550px;margin:18px auto;user-select:none;touch-action:pan-y}#searchBoard{touch-action:none}.cell{aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:#f8f8f2;display:grid;place-items:center;font-size:clamp(16px,4vw,25px);font-weight:900;color:var(--ink);min-width:0;padding:0;transition:.1s;touch-action:pan-y}.cell.selected{background:#e9d8a9;border-color:#c49c50;box-shadow:inset 0 0 0 1px #c49c50}.cell.used,.cell.found{background:#dcebdc;border-color:#87a98a;color:#244b3b}.cell:focus-visible{outline:3px solid var(--gold)}
+.lengths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:560px;margin:14px auto}.length{background:#f4f0e6;border:1px dashed #cbbd9d;border-radius:12px;padding:10px 4px;text-align:center;font-weight:850}.length small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.length.done{background:#e2eee1;border-style:solid;border-color:#9bb99c}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.btn{border-radius:13px;padding:12px 16px;font-weight:850;background:var(--deep);color:white}.btn.secondary{background:var(--cream);color:var(--ink)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{text-align:center;min-height:25px;color:var(--muted);font-weight:750;margin:12px 0 0;line-height:1.4}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
+.wordlist{display:flex;flex-direction:column;gap:8px;max-width:550px;margin:14px auto}.wordrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7f4ec;border-radius:12px;padding:10px 13px}.wordrow strong{letter-spacing:2px}.palette{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px}.swatch{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #aab4a8}.swatch.active{outline:3px solid var(--deep)}
+.cross-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.8fr);gap:16px;align-items:start}.crossgrid{display:grid;gap:3px;max-width:460px;margin:auto}.crosscell{aspect-ratio:1;position:relative;background:#fff;border:1px solid #cbd4c8;border-radius:5px;min-width:0}.crosscell.block{background:#294b3c;border-color:#294b3c}.crosscell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:900;font-size:clamp(13px,3vw,21px);color:var(--ink);padding:0;outline:0}.crosscell.active{background:#ead9ad}.crosscell.correct{background:#e0eee0}.num{position:absolute;top:1px;left:3px;font-size:8px;color:#778477;pointer-events:none;z-index:1}.clues{background:#f7f4ec;border-radius:15px;padding:13px}.clues h3{margin:5px 0 10px;font-size:15px}.clue{font-size:13px;line-height:1.4;padding:9px 0;border-top:1px solid #e6e0d4;color:#52675b}.cluehead{display:flex;justify-content:space-between;gap:8px;align-items:center}.clue button{font-size:11px;padding:7px 9px;border-radius:9px;background:#e7e1d3;color:var(--ink);font-weight:800}.clue.done{color:#315c3f}.clue.done button{background:#dcebdc}
+.hidden{display:none!important}.footer{text-align:center;color:#8a958b;font-size:12px;padding:22px}
+@media(max-width:650px){header{padding:17px 16px 8px}.cross-wrap{grid-template-columns:1fr}.tab{font-size:11px;padding:12px 3px}.panel{border-radius:20px}.cell{border-radius:8px}.lengths{gap:5px}.length{font-size:13px}.crossgrid{max-width:100%}}
+
+.cell{position:relative;min-height:64px;display:flex;align-items:center;justify-content:center}
+.tile-letter{font-weight:900}
+.tile-checks{position:absolute;top:5px;right:5px;display:flex;gap:3px;flex-wrap:wrap;max-width:28px;justify-content:flex-end}
+.tiny-check{width:9px;height:9px;border:1px solid #839286;border-radius:2px;background:#fffdf8;display:inline-block}
+.tiny-check.checked{background:#244638;border-color:#244638;position:relative}
+.tiny-check.checked:after{content:"✓";position:absolute;color:white;font-size:8px;line-height:8px;left:0;top:-1px}
+.tiny-check.pending{background:#d8bd7c;border-color:#a78643}
+.tile-count{position:absolute;bottom:3px;right:6px;font-size:9px;font-weight:800;color:#718075}
+.cell.used{border-color:#9bb4a0}
+</style>
 </head>
 <body>
-<header><div><div class="brand">Nour</div><div class="tag">Apprendre · réfléchir · progresser</div></div><div class="pill">NIVEAU AVANCÉ</div></header>
+<header><div><div class="brand">Nour</div><div class="tag">Apprendre · réfléchir · progresser</div></div><div class="level">NIVEAU AVANCÉ</div></header>
 <main>
-<section class="hero"><h1>Les jeux de réflexion</h1><p>Des grilles exigeantes autour du vocabulaire islamique, de l'histoire et des sciences religieuses. Les réponses restent cachées : à toi de les retrouver.</p></section>
-<nav class="tabs">
-<button class="tab active" data-tab="fil">Le fil des mots</button><button class="tab" data-tab="melees">Mots mêlés</button><button class="tab" data-tab="croises">Mots croisés</button>
-</nav>
-<section id="fil" class="panel game">
-<div class="topline"><div><div class="eyebrow">Jeu 01 · chemin de lettres</div><div class="title">Le fil des mots</div></div><span class="pill">Difficile → expert</span></div>
-<p class="desc">Relie les lettres voisines dans l'ordre pour former les mots du thème. Les cases peuvent se toucher par un côté ou un angle. Aucun nom n'est affiché : seul le nombre de lettres est donné.</p>
-<div class="topline"><label class="eyebrow">Thème <select id="filTheme"><option value="prophetes">Les prophètes</option><option value="croyance">Croyance et tawhid</option><option value="sciences">Sciences du hadith</option><option value="histoire">Histoire islamique</option></select></label><span class="pill" id="filCount">0 / 5 trouvés</span></div>
+<section class="hero"><h1>La connaissance en jeu 🌿</h1><p>Des défis de réflexion autour des sciences islamiques. Prends ton temps, vérifie tes réponses et progresse à ton rythme.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="fil">Le fil des mots</button><button class="tab" data-tab="search">Mots mêlés</button><button class="tab" data-tab="cross">Mots croisés</button></nav>
+
+<section id="fil" class="game panel">
+<div class="topline"><div><div class="eyebrow">Défi de lettres · 5 mots</div><h2 class="title">Le fil des mots</h2></div><select id="filTheme" aria-label="Thème du fil des mots"></select></div>
+<p class="desc">La grille de 16 lettres est le réservoir commun des cinq réponses. Sélectionne le nombre de lettres indiqué, dans <b>n'importe quel ordre</b>, puis valide le mot. Une lettre peut resservir pour un autre mot. La longueur de chaque réponse est indiquée, sans révéler son nom.</p>
 <div class="progress"><span id="filProgress"></span></div>
-<div class="board" id="filBoard" style="grid-template-columns:repeat(8,1fr)"></div>
-<div class="answers" id="filSlots"></div>
-<div class="controls"><button class="btn secondary" id="filUndo">Annuler</button><button class="btn secondary" id="filClear">Effacer la sélection</button><button class="btn" id="filValidate">Valider le mot</button></div>
-<div class="controls"><button class="btn outline" id="filHint">Indice</button><button class="btn danger" id="filReveal">Afficher la réponse</button><button class="btn outline" id="filNext">Nouvelle grille</button></div>
-<div class="status" id="filStatus" aria-live="polite">Sélectionne la première lettre du mot.</div>
-<div class="note">Astuce : touche une lettre, puis une lettre voisine. Sur ordinateur, tu peux aussi cliquer les cases successivement.</div>
+<div class="lengths" id="filSlots"></div>
+<div class="board" id="filBoard"></div>
+<div class="controls"><button class="btn secondary" id="filUndo">Annuler la dernière lettre</button><button class="btn secondary" id="filClear">Effacer la sélection</button><button class="btn" id="filValidate">Valider le mot</button></div>
+<div class="controls"><button class="btn outline" id="filHint">Indice</button><button class="btn outline" id="filReveal">Voir une réponse</button><button class="btn outline" id="filNext">Nouvelle grille</button></div>
+<p class="status" id="filStatus" aria-live="polite">Choisis les lettres qui composent un mot.</p><p class="note">La grille contient 16 cases. Les petits carrés indiquent les utilisations supplémentaires d'une lettre dans les cinq réponses. Chaque utilisation est cochée au fur et à mesure des mots validés.</p>
 </section>
-<section id="melees" class="panel game hidden">
-<div class="topline"><div><div class="eyebrow">Jeu 02 · repérage visuel</div><div class="title">Mots mêlés à colorier</div></div><span class="pill">Horizontal · vertical · diagonal</span></div>
-<p class="desc">Repère les mots cachés puis colorie-les en faisant glisser ton doigt ou ta souris du début à la fin. Les mots à trouver sont indiqués par leur longueur, jamais par leur orthographe.</p>
-<div class="topline"><label class="eyebrow">Thème <select id="searchTheme"><option value="prophetes">Les prophètes</option><option value="croyance">Croyance et tawhid</option><option value="sciences">Sciences du hadith</option></select></label><span class="pill" id="searchCount">0 trouvés</span></div>
-<div class="wordsearch-tools" id="colorTools"><button class="color-choice active" data-color="#e8c978" style="background:#e8c978"></button><button class="color-choice" data-color="#a8c9a8" style="background:#a8c9a8"></button><button class="color-choice" data-color="#b8c9e8" style="background:#b8c9e8"></button><button class="color-choice" data-color="#e6b6ad" style="background:#e6b6ad"></button><button class="btn secondary" id="eraseColor">Gomme</button></div>
-<div class="board" id="searchBoard" style="grid-template-columns:repeat(12,1fr)"></div>
+
+<section id="search" class="game panel hidden">
+<div class="topline"><div><div class="eyebrow">Repérage · sélection à colorier</div><h2 class="title">Mots mêlés</h2></div><select id="searchTheme" aria-label="Thème des mots mêlés"></select></div>
+<p class="desc">Repère les mots horizontalement, verticalement et en diagonale, dans les deux sens. Fais glisser ton doigt sur les lettres pour les sélectionner, puis appuie sur <b>Valider la sélection</b>.</p>
+<div class="progress"><span id="searchProgress"></span></div>
+<div class="palette" id="palette"><button class="swatch active" data-color="#e8c978" style="background:#e8c978" aria-label="Jaune"></button><button class="swatch" data-color="#b9d7c0" style="background:#b9d7c0" aria-label="Vert"></button><button class="swatch" data-color="#c5d5e8" style="background:#c5d5e8" aria-label="Bleu"></button><button class="swatch" data-color="#e7c2bd" style="background:#e7c2bd" aria-label="Rose"></button><button class="swatch" data-color="#d8c8e8" style="background:#d8c8e8" aria-label="Violet"></button></div>
+<div class="board" id="searchBoard"></div>
 <div class="wordlist" id="searchList"></div>
-<div class="controls"><button class="btn secondary" id="searchUndo">Annuler coloriage</button><button class="btn" id="searchValidate">Valider les mots coloriés</button><button class="btn danger" id="searchReveal">Afficher les réponses</button><button class="btn outline" id="searchNew">Nouvelle grille</button></div>
-<div class="status" id="searchStatus" aria-live="polite">Colorie les lettres d'un mot dans l'ordre.</div>
-<div class="note">Tu peux sélectionner une ligne horizontale, verticale ou diagonale. Le coloriage est libre, puis tu valides.</div>
+<div class="controls"><button class="btn secondary" id="searchClear">Effacer sélection</button><button class="btn" id="searchValidate">Valider la sélection</button><button class="btn outline" id="searchNew">Nouvelle grille</button></div>
+<p class="status" id="searchStatus" aria-live="polite">Sélectionne un mot en faisant glisser ton doigt sur les lettres.</p>
 </section>
-<section id="croises" class="panel game hidden">
-<div class="topline"><div><div class="eyebrow">Jeu 03 · définitions</div><div class="title">Mots croisés</div></div><span class="pill">À compléter</span></div>
-<p class="desc">Lis les définitions, écris directement dans les cases puis valide ta grille. Les réponses ne sont pas dévoilées avant ta demande.</p>
-<div class="topline"><label class="eyebrow">Thème <select id="crossTheme"><option value="croyance">Croyance et tawhid</option><option value="sciences">Sciences du hadith</option><option value="prophetes">Les prophètes</option></select></label><span class="pill" id="crossCount">0 / 5 corrects</span></div>
+
+<section id="cross" class="game panel hidden">
+<div class="topline"><div><div class="eyebrow">Définitions · grille à compléter</div><h2 class="title">Mots croisés</h2></div><select id="crossTheme" aria-label="Thème des mots croisés"></select></div>
+<p class="desc">Lis chaque définition, touche son numéro pour commencer à écrire, puis valide chaque réponse ou toute la grille. Les lettres se croisent entre les mots.</p>
 <div class="progress"><span id="crossProgress"></span></div>
-<div class="cross-wrap"><div class="crossgrid" id="crossGrid"></div><div class="clues" id="crossClues"></div></div>
-<div class="controls"><button class="btn secondary" id="crossClear">Effacer la grille</button><button class="btn" id="crossValidate">Valider</button><button class="btn danger" id="crossReveal">Afficher les réponses</button><button class="btn outline" id="crossNew">Nouvelle grille</button></div>
-<div class="status" id="crossStatus" aria-live="polite">Choisis une définition puis remplis les cases.</div>
+<div class="cross-wrap"><div class="crossgrid" id="crossGrid"></div><div class="clues" id="crossClues"><h3>Définitions</h3></div></div>
+<div class="controls"><button class="btn secondary" id="crossClear">Effacer la grille</button><button class="btn" id="crossValidate">Valider la grille</button><button class="btn outline" id="crossReveal">Voir les réponses</button><button class="btn outline" id="crossNew">Nouvelle grille</button></div>
+<p class="status" id="crossStatus" aria-live="polite">Complète les mots à partir des définitions.</p>
 </section>
-<div class="footer">NOUR · Une progression à ton rythme</div>
 </main>
+<div class="footer">Nour · Apprendre avec sérieux et douceur</div>
 <script>
-const BANK={
-prophetes:{words:["IBRAHIM","ISMAIL","ISHAQ","YACOUB","YOUNOUS"],extra:["ADAM","IDRISS","NOUH","HOUD","SALIH","LOUT","YOUSSOUF","AYOUB","CHOUAYB","MOUSSA","HAROUN","DAWOUD","SOULEYMAN","ILYAS","ALYASSA","ZAKARIYYA","YAHYA","ISSA"],clues:["Premier homme et premier prophète selon la tradition islamique.","Père d'Ismaïl et prophète éprouvé par l'ordre du sacrifice.","Fils d'Ibrahim, associé à la construction de la Kaaba.","Prophète dont le fils fut lui aussi prophète, père de Youssouf.","Prophète avalé par un grand poisson."]},
-croyance:{words:["TAWHID","IKHLAS","RUBOUBIYYA","OULOUIHIYYA","ASMA"],extra:["SIFAT","SHIRK","IMANE","SUNNA","AQIDA","FITRA","TAMIM","Tawakkul".toUpperCase(),"QADAR"],clues:["Unicité d'Allah dans l'adoration et Ses droits exclusifs.","La sincérité dans l'intention et l'adoration.","Unicité d'Allah dans la seigneurie.","Unicité d'Allah dans le fait de Lui vouer l'adoration.","Les noms parfaits d'Allah (début du terme composé)."]},
-sciences:{words:["ISNAD","MATN","SAHIH","HASAN","DAIF"],extra:["RAWI","JARH","ADL","MURSAL","MUTAWATIR","GHARIB","MUNKAR","MUDRAJ"],clues:["Chaîne des transmetteurs d'un récit.","Texte même du hadith, après la chaîne.","Qualification d'un hadith authentique répondant aux conditions requises.","Qualification intermédiaire entre authentique et faible.","Qualification d'un hadith qui ne réunit pas les conditions d'acceptation."]},
-histoire:{words:["HIJRA","BADR","UH​UD".replaceAll("\u200b",""),"MADINA","MAKKAH"],extra:["ANSAR","MUHAJIR","HOUDAIBIYYA","FATH","KHALIFA"],clues:["Émigration du Prophète et des musulmans de La Mecque à Médine.","Bataille majeure de la première période médinoise.","Mont associé à une bataille importante de la Sîra.","Ville où le Prophète établit la première communauté musulmane.","Ville de naissance du Prophète et lieu de la Kaaba."]}
+const THEMES={
+prophetes:{label:"Les prophètes",words:["NOUH","HOUD","SALEH","AYOUB","YOUSSEF"],clues:["Prophète associé à l'arche et au déluge.","Prophète envoyé au peuple des ‘Ad.","Prophète envoyé au peuple de Thamoud.","Prophète connu pour sa patience face à l'épreuve.","Prophète fils de Ya‘qoub, connu pour son histoire dans le Coran."]},
+quran:{label:"Sciences du Coran",words:["TAFSIR","TAJWID","IQRA","AYAT","SURAH"],clues:["Science qui explique le sens des versets.","Règles de récitation correcte du Coran.","Premier mot révélé selon le récit de la première révélation.","Pluriel de signe ou verset coranique.","Unité ou chapitre du Coran."]},
+sira:{label:"Sîra et histoire",words:["HIJRA","BADR","UHUD","MADINA","MAKKAH"],clues:["Émigration du Prophète et des musulmans vers Yathrib.","Lieu d'une bataille majeure de la deuxième année de l'Hégire.","Mont associé à une bataille de la Sîra.","Ville où le Prophète établit la communauté musulmane.","Ville où se trouve la Kaaba."]},
+hadith:{label:"Sciences du hadith",words:["ISNAD","MURSAL","SAHIH","HASAN","DAIF"],clues:["Chaîne des transmetteurs d'un hadith.","Hadith dont le compagnon n'est pas mentionné dans la chaîne, selon la définition classique.","Qualification d'un hadith authentique répondant aux conditions requises.","Degré d'acceptation situé sous le sahih.","Qualification d'un hadith qui ne remplit pas les conditions d'acceptation."]},
+aqida:{label:"Croyance et vocabulaire",words:["ADAB","IMANE","SHIRK","SUNNA","TAWHID"],clues:["Comportement, convenance et éthique.","Foi qui englobe croyance, parole et actes selon la définition sunnite.","Associer à Allah un égal dans ce qui Lui est exclusif.","Voie et enseignement prophétiques.","Unicité d'Allah."]},
+compagnons:{label:"Compagnons",words:["BILAL","HAMZA","KHALID","ANAS","TALHA"],clues:["Compagnon connu pour son rôle de premier muezzin.","Oncle du Prophète, surnommé le Lion d'Allah.","Compagnon surnommé l'épée d'Allah.","Compagnon qui servit le Prophète durant de nombreuses années.","Compagnon parmi les dix à qui le Paradis fut annoncé."]}
 };
 const $=id=>document.getElementById(id), norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z]/gi,"").toUpperCase();
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function rand(n){return Math.floor(Math.random()*n)}
-function makePath(rows,cols,len,occupied){for(let tries=0;tries<500;tries++){let p=[rand(rows)*cols+rand(cols)],seen=new Set(p);while(p.length<len){let last=p[p.length-1],r=Math.floor(last/cols),c=last%cols,opts=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){let nr=r+dr,nc=c+dc,id=nr*cols+nc;if((dr||dc)&&nr>=0&&nr<rows&&nc>=0&&nc<cols&&!seen.has(id)&&!occupied.has(id))opts.push(id)}if(!opts.length)break;let id=opts[rand(opts.length)];p.push(id);seen.add(id)}if(p.length===len)return p}return null}
-function makeLetterBoard(words,rows=8,cols=8){let a=Array(rows*cols).fill(""),paths=[],occupied=new Set();for(let w of words){let path=makePath(rows,cols,w.length,occupied);if(!path)continue;path.forEach((id,i)=>{a[id]=w[i];occupied.add(id)});paths.push({word:w,path})}let letters="AEIOURSTNLMHDCYBGKP";a=a.map(x=>x||letters[rand(letters.length)]);return {a,paths,rows,cols}}
-function makeSearchBoard(words,rows=12,cols=12){let a=Array(rows*cols).fill(""),paths=[],dirs=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];for(let w of words){let placed=false;for(let t=0;t<500&&!placed;t++){let [dr,dc]=dirs[rand(dirs.length)],r=rand(rows),c=rand(cols),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er<0||er>=rows||ec<0||ec>=cols)continue;let path=Array.from({length:w.length},(_,i)=>(r+dr*i)*cols+c+dc*i);if(path.every((id,i)=>!a[id]||a[id]===w[i])){path.forEach((id,i)=>a[id]=w[i]);paths.push({word:w,path});placed=true}}}let letters="AEIOURSTNLMHDCYBGKP";a=a.map(x=>x||letters[rand(letters.length)]);return {a,paths,rows,cols}}
-let filState={},searchState={},crossState={};
-function buildFil(){let theme=$("filTheme").value,words=shuffle(BANK[theme].words).slice(0,5),board=makeLetterBoard(words,8,8);filState={...board,words,found:[],current:[],idx:0};renderFil()}
-function renderFil(){let s=filState,el=$("filBoard");el.innerHTML="";el.style.gridTemplateColumns=`repeat(${s.cols},1fr)`;s.a.forEach((ch,i)=>{let b=document.createElement("button");b.className="cell";b.textContent=ch;b.dataset.i=i;if(s.found.some(f=>f.path.includes(i)))b.classList.add("found");if(s.current.includes(i))b.classList.add("selected");b.onclick=()=>filPick(i);el.append(b)});$("filSlots").innerHTML=s.words.map((w,i)=>`<div class="answer-slot"><small>Mot ${i+1}</small>${s.found.some(f=>f.word===w)?w.split("").map(()=> "●").join(" "):w.length+" lettres"}</div>`).join("");$("filCount").textContent=`${s.found.length} / ${s.words.length} trouvés`;$("filProgress").style.width=(s.found.length/s.words.length*100)+"%"}
-function filPick(i){let s=filState;if(s.found.length===s.words.length)return;if(s.current.includes(i)){s.current=s.current.slice(0,s.current.indexOf(i)+1)}else if(!s.current.length||(()=>{let a=s.current.at(-1),r=Math.floor(a/8),c=a%8,rr=Math.floor(i/8),cc=i%8;return Math.abs(r-rr)<=1&&Math.abs(c-cc)<=1&&a!==i})()){s.current.push(i)}else{s.current=[i]}renderFil()}
-$("filUndo").onclick=()=>{filState.current.pop();renderFil()};$("filClear").onclick=()=>{filState.current=[];renderFil()};
-$("filValidate").onclick=()=>{let s=filState,got=s.current.map(i=>s.a[i]).join(""),match=s.paths.find(p=>p.path.join(",")===s.current.join(","))||s.paths.find(p=>p.path.join(",")===s.current.slice().reverse().join(","));if(match&&!s.found.some(f=>f.word===match.word)){s.found.push(match);s.current=[];$("filStatus").textContent="Bien joué ! Mot validé.";renderFil()}else $("filStatus").textContent="Ce chemin ne forme pas l'un des mots de la grille. Réessaie."};
-$("filHint").onclick=()=>{let w=filState.words.find(w=>!filState.found.some(f=>f.word===w));$("filStatus").textContent=w?`Indice : ${w.length} lettres. ${BANK[$("filTheme").value].clues[filState.words.indexOf(w)]||"Cherche dans le thème."}`:"Tous les mots sont trouvés."};
-$("filReveal").onclick=()=>{let w=filState.words.find(w=>!filState.found.some(f=>f.word===w));if(!w)return;$("filStatus").textContent=`Réponse : ${w}`;let p=filState.paths.find(p=>p.word===w);filState.found.push(p);renderFil()};
-$("filNext").onclick=buildFil;$("filTheme").onchange=buildFil;
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const rand=n=>Math.floor(Math.random()*n);
+function fillThemes(){for(let id of ["filTheme","searchTheme","crossTheme"]){$(id).innerHTML=Object.entries(THEMES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}}
+function showStatus(id,msg){$(id).textContent=msg}
 
-function buildSearch(){let theme=$("searchTheme").value,words=shuffle(BANK[theme].words.concat(BANK[theme].extra)).slice(0,7),board=makeSearchBoard(words,12,12);searchState={...board,words,found:[],color:"#e8c978",erase:false,drag:[]};renderSearch()}
-function renderSearch(){let s=searchState,el=$("searchBoard");el.innerHTML="";el.style.gridTemplateColumns=`repeat(${s.cols},1fr)`;s.a.forEach((ch,i)=>{let b=document.createElement("button");b.className="cell";b.textContent=ch;b.dataset.i=i;b.style.background=s.colors?.[i]||"";if(s.drag.includes(i))b.classList.add("selected");b.onpointerdown=e=>{s.drag=[i];};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){if(!s.drag.length){s.drag=[i]}else finishDrag(i)}};el.append(b)});$("searchList").innerHTML=s.words.map((w,i)=>`<div class="wordrow"><span>Mot ${i+1}</span><strong>${s.found.includes(w)?"✓".repeat(w.length):w.length+" lettres"}</strong><small>${s.found.includes(w)?"Trouvé":"À repérer"}</small></div>`).join("");$("searchCount").textContent=`${s.found.length} / ${s.words.length} trouvés`}
-$("searchBoard").onpointerup=e=>{let cell=document.elementFromPoint(e.clientX,e.clientY)?.closest("#searchBoard [data-i]");if(cell)finishDrag(+cell.dataset.i)};
-function finishDrag(end){let s=searchState;if(!s.drag.length)return;let start=s.drag[0],r1=Math.floor(start/12),c1=start%12,r2=Math.floor(end/12),c2=end%12,dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),len=Math.max(Math.abs(r2-r1),Math.abs(c2-c1))+1,path=[];if(!(r1===r2||c1===c2||Math.abs(r2-r1)===Math.abs(c2-c1))){s.drag=[];renderSearch();return}for(let k=0;k<len;k++)path.push((r1+dr*k)*12+c1+dc*k);let word=path.map(i=>s.a[i]).join(""),rev=word.split("").reverse().join(""),hit=s.paths.find(p=>p.word===word||p.word===rev);if(hit){s.colors=s.colors||{};path.forEach(i=>s.colors[i]=s.erase?"":s.color);$("searchStatus").textContent="Chemin colorié. Valide les mots lorsque tu as terminé."}else{ s.colors=s.colors||{};path.forEach(i=>s.colors[i]=s.erase?"":s.color);$("searchStatus").textContent="Coloriage ajouté. Continue à repérer les mots."}s.drag=[];renderSearch()}
-$("colorTools").querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{searchState.color=b.dataset.color;searchState.erase=false;$("colorTools").querySelectorAll(".color-choice").forEach(x=>x.classList.toggle("active",x===b))});$("eraseColor").onclick=()=>searchState.erase=true;
-$("searchValidate").onclick=()=>{let s=searchState;s.found=s.paths.filter(p=>p.path.every(i=>s.colors?.[i]));$("searchStatus").textContent=`${s.found.length} mot(s) correctement colorié(s).`;renderSearch()};
-$("searchUndo").onclick=()=>{searchState.colors={};searchState.found=[];renderSearch();$("searchStatus").textContent="Coloriage effacé."};
-$("searchReveal").onclick=()=>{searchState.found=searchState.words.slice();searchState.paths.forEach(p=>{searchState.colors=searchState.colors||{};p.path.forEach(i=>searchState.colors[i]="#dcebdc")});renderSearch();$("searchStatus").textContent="Toutes les réponses sont affichées."};
-$("searchNew").onclick=buildSearch;$("searchTheme").onchange=buildSearch;
-
-const CROSS={
-croyance:{answers:["TAWHID","IKHLAS","IMANE","SHIRK","SUNNA"],clues:["Unicité d'Allah, principe central de la croyance.","Sincérité exclusive de l'intention envers Allah.","Foi qui englobe croyance, parole et actes.","Associer à Allah un égal dans ce qui Lui est exclusif.","Voie prophétique et modèle transmis."]},
-sciences:{answers:["ISNAD","MATN","SAHIH","HASAN","DAIF"],clues:["Chaîne des transmetteurs d'un hadith.","Corps textuel du récit transmis.","Hadith répondant aux conditions d'authenticité.","Degré d'acceptation inférieur au sahih.","Hadith qui ne réunit pas les conditions d'acceptation."]},
-prophetes:{answers:["ADAM","NUH","MUSA","ISSA","YAHYA"],clues:["Premier homme et prophète.","Prophète associé à l'arche et au déluge.","Prophète à qui la Torah fut révélée.","Prophète né miraculeusement de Maryam.","Prophète fils de Zakariyya."]}
+/* FIL DES MOTS : 16 tuiles. Les petits carrés matérialisent les utilisations supplémentaires d'une lettre. */
+let fil={};
+function makeFilTiles(words){
+  const total={};
+  words.join("").split("").forEach(ch=>total[ch]=(total[ch]||0)+1);
+  const chars=Object.keys(total);
+  if(chars.length>16) throw new Error("Ce thème contient trop de lettres différentes pour une grille 4 × 4.");
+  const base={}; chars.forEach(ch=>base[ch]=1);
+  let left=16-chars.length;
+  while(left>0){
+    const choices=chars.filter(ch=>base[ch]<total[ch]).sort((a,b)=>total[b]-base[b]-(total[a]-base[a]));
+    if(!choices.length) break;
+    base[choices[0]]++; left--;
+  }
+  let tiles=[];
+  chars.forEach(ch=>{
+    const copies=base[ch], extras=total[ch]-copies;
+    for(let i=0;i<copies;i++) tiles.push({ch,extra:i===0?extras:0});
+  });
+  return shuffle(tiles);
+}
+function buildFil(){
+  let key=$("filTheme").value,data=THEMES[key],words=data.words,tiles=makeFilTiles(words);
+  fil={key,words,tiles,selected:[],used:tiles.map(()=>0),solved:[],revealed:[]};
+  renderFil();showStatus("filStatus","Trouve les cinq mots. Les petits carrés indiquent les utilisations supplémentaires disponibles pour chaque lettre.");
+}
+function countsFor(indices,tiles){let out={};indices.forEach(i=>{let ch=tiles[i].ch;out[ch]=(out[ch]||0)+1});return out}
+function renderFil(){
+  let el=$("filBoard");el.innerHTML="";el.style.gridTemplateColumns="repeat(4,minmax(0,1fr))";
+  fil.tiles.forEach((tile,i)=>{
+    let b=document.createElement("button"),selected=fil.selected.filter(x=>x===i).length,used=fil.used[i],capacity=1+tile.extra,remaining=capacity-used-selected;
+    b.className="cell";if(selected)b.classList.add("selected");if(used)b.classList.add("used");
+    b.type="button";b.dataset.i=i;b.setAttribute("aria-label",`Lettre ${tile.ch}, utilisée ${used} fois sur ${capacity}`);
+    let letter=document.createElement("span");letter.className="tile-letter";letter.textContent=tile.ch;b.append(letter);
+    if(tile.extra){
+      let checks=document.createElement("span");checks.className="tile-checks";
+      for(let k=0;k<tile.extra;k++){
+        let box=document.createElement("span");box.className="tiny-check";
+        if(used>k+1)box.classList.add("checked");
+        if(selected>Math.max(0,1-used)+k)box.classList.add("pending");
+        checks.append(box);
+      }
+      b.append(checks);
+    }
+    let count=document.createElement("span");count.className="tile-count";count.textContent=selected?`+${selected}`:(used?`${used}/${capacity}`:"");b.append(count);
+    b.disabled=remaining<=0;b.onclick=()=>{
+      let now=fil.selected.filter(x=>x===i).length;
+      if(fil.used[i]+now<capacity){fil.selected.push(i);renderFil()}
+    };
+    el.append(b);
+  });
+  $("filSlots").innerHTML=fil.words.map((w,i)=>{
+    let done=fil.solved.includes(w)||fil.revealed.includes(w);
+    return `<div class="length ${done?"done":""}"><small>Mot ${i+1}</small><strong>${w.length} lettres</strong>${done?" ✓":""}</div>`;
+  }).join("");
+  $("filProgress").style.width=((fil.solved.length+fil.revealed.length)/5*100)+"%";
+}
+function validateFil(){
+  if(!fil.selected.length){showStatus("filStatus","Sélectionne les lettres d'un mot.");return}
+  let chosen=Object.entries(countsFor(fil.selected,fil.tiles)).sort().map(([c,n])=>c.repeat(n)).join("");
+  let target=fil.words.find(w=>!fil.solved.includes(w)&&!fil.revealed.includes(w)&&w.length===fil.selected.length&&w.split("").sort().join("")===chosen.split("").sort().join(""));
+  if(!target){showStatus("filStatus","Ces lettres ne correspondent pas à un mot restant. Tu peux modifier ta sélection.");return}
+  fil.selected.forEach(i=>fil.used[i]++);
+  fil.solved.push(target);fil.selected=[];renderFil();
+  showStatus("filStatus",`Bravo, mot validé ! Il reste ${5-fil.solved.length-fil.revealed.length} mot(s).`);
+  if(fil.solved.length+fil.revealed.length===5)showStatus("filStatus","Bravo ! Les cinq mots sont trouvés.");
+}
+$("filUndo").onclick=()=>{fil.selected.pop();renderFil()};
+$("filClear").onclick=()=>{fil.selected=[];renderFil()};
+$("filValidate").onclick=validateFil;
+$("filNext").onclick=buildFil;
+$("filTheme").onchange=buildFil;
+$("filHint").onclick=()=>{
+  let w=fil.words.find(x=>!fil.solved.includes(x)&&!fil.revealed.includes(x));
+  if(!w)return showStatus("filStatus","Tous les mots sont terminés.");
+  let i=fil.words.indexOf(w);showStatus("filStatus",`Indice du mot ${i+1} (${w.length} lettres) : ${THEMES[fil.key].clues[i]}`);
 };
-// True interlocking crossword: each new entry crosses an existing letter.
-function buildCross(){let theme=$("crossTheme").value,data=CROSS[theme],words=shuffle(data.answers),cluesByWord=new Map(data.answers.map((w,i)=>[w,data.clues[i]]));let N=17,grid=Array.from({length:N},()=>Array(N).fill("#")),placements=[];
-function canPlace(word,r,c,dir){let dr=dir==="D"?1:0,dc=dir==="A"?1:0,er=r+dr*(word.length-1),ec=c+dc*(word.length-1);if(r<1||c<1||er>=N-1||ec>=N-1)return false;let cross=0;for(let i=0;i<word.length;i++){let rr=r+dr*i,cc=c+dc*i,ch=grid[rr][cc];if(ch!=="#"&&ch!==word[i])return false;if(ch===word[i])cross++;if(ch==="#"){if(dir==="A"&&(grid[rr-1][cc]!=="#"||grid[rr+1][cc]!=="#"))return false;if(dir==="D"&&(grid[rr][cc-1]!=="#"||grid[rr][cc+1]!=="#"))return false}}if(grid[r-dr][c-dc]!=="#"||grid[er+dr][ec+dc]!=="#")return false;return placements.length===0||cross>0}
-function put(word,r,c,dir){let dr=dir==="D"?1:0,dc=dir==="A"?1:0;for(let i=0;i<word.length;i++)grid[r+dr*i][c+dc*i]=word[i];placements.push({word,r,c,dir})}
-put(words[0],8,Math.max(1,Math.floor((N-words[0].length)/2)),"A");
-for(let wi=1;wi<words.length;wi++){let w=words[wi],opts=[];for(let pl of placements){let dr=pl.dir==="D"?1:0,dc=pl.dir==="A"?1:0;for(let i=0;i<pl.word.length;i++)for(let j=0;j<w.length;j++)if(pl.word[i]===w[j]){let r=pl.r+dr*i-(pl.dir==="A"?j:0),c=pl.c+dc*i-(pl.dir==="D"?j:0),dir=pl.dir==="A"?"D":"A";if(canPlace(w,r,c,dir))opts.push({r,c,dir})}}if(opts.length){let o=opts[rand(opts.length)];put(w,o.r,o.c,o.dir)}}
-let minR=N,maxR=0,minC=N,maxC=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]!=="#"){minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c)}
-let compact=grid.slice(minR,maxR+1).map(row=>row.slice(minC,maxC+1)),placed=placements.map(x=>({...x,r:x.r-minR,c:x.c-minC}));crossState={grid:compact,placements:placed,vals:compact.map(row=>row.map(ch=>ch==="#"?"#":"")),rows:compact.length,cols:compact[0].length};renderCross()}
-function renderCross(){let s=crossState,el=$("crossGrid");el.innerHTML="";el.style.gridTemplateColumns=`repeat(${s.cols},1fr)`;let nums=new Map();s.placements.forEach((p,i)=>nums.set(`${p.r},${p.c}`,i+1));for(let r=0;r<s.rows;r++)for(let c=0;c<s.cols;c++){let d=document.createElement("div"),isBlock=s.grid[r][c]==="#";d.className="crosscell"+(isBlock?" block":"");if(!isBlock){let n=nums.get(`${r},${c}`);if(n){let span=document.createElement("span");span.className="num";span.textContent=n;d.append(span)}let inp=document.createElement("input");inp.maxLength=1;inp.autocomplete="off";inp.value=s.vals[r][c];inp.dataset.r=r;inp.dataset.c=c;inp.setAttribute("aria-label",`Ligne ${r+1}, lettre ${c+1}`);inp.oninput=()=>{s.vals[r][c]=norm(inp.value).slice(-1);inp.value=s.vals[r][c];let arr=[...el.querySelectorAll("input")],idx=arr.indexOf(inp);if(s.vals[r][c]&&arr[idx+1])arr[idx+1].focus()};d.append(inp)}el.append(d)}
-$("crossClues").innerHTML="<h3>Définitions</h3>"+s.placements.map((p,i)=>`<div class="clue" data-i="${i}"><b>${i+1}.</b> ${CROSS[$("crossTheme").value].clues[CROSS[$("crossTheme").value].answers.indexOf(p.word)]} <span style="float:right">${p.word.length} lettres · ${p.dir==="A"?"→":"↓"}</span></div>`).join("");$("crossCount").textContent=`0 / ${s.placements.length} corrects`;$("crossProgress").style.width="0%"}
-$("crossClues").onclick=e=>{let c=e.target.closest(".clue");if(!c)return;let p=crossState.placements[+c.dataset.i],inputs=$("crossGrid").querySelectorAll("input"),target=[...inputs].find(x=>+x.dataset.r===p.r&&+x.dataset.c===p.c);target?.focus();$("crossClues").querySelectorAll(".clue").forEach(x=>x.classList.toggle("active",x===c))};
-$("crossValidate").onclick=()=>{let s=crossState,n=0;s.placements.forEach(p=>{let got="";for(let i=0;i<p.word.length;i++)got+=s.vals[p.r+(p.dir==="D"?i:0)][p.c+(p.dir==="A"?i:0)];if(got===p.word)n++});$("crossCount").textContent=`${n} / ${s.placements.length} corrects`;$("crossProgress").style.width=(n/s.placements.length*100)+"%";$("crossStatus").textContent=n===s.placements.length?"Excellent, grille entièrement validée !":`${n} réponse(s) correcte(s). Revois les autres définitions.`};
-$("crossClear").onclick=()=>{crossState.vals=crossState.vals.map(row=>row.map(ch=>ch==="#"?"#":""));renderCross();$("crossStatus").textContent="Grille effacée."};
-$("crossReveal").onclick=()=>{let s=crossState;s.placements.forEach(p=>{for(let i=0;i<p.word.length;i++)s.vals[p.r+(p.dir==="D"?i:0)][p.c+(p.dir==="A"?i:0)]=p.word[i]});renderCross();$("crossStatus").textContent="Les réponses ont été affichées."};
-$("crossNew").onclick=buildCross;$("crossTheme").onchange=buildCross;
+$("filReveal").onclick=()=>{
+  let w=fil.words.find(x=>!fil.solved.includes(x)&&!fil.revealed.includes(x));
+  if(!w)return;
+  let needed={};for(let ch of w)needed[ch]=(needed[ch]||0)+1;
+  for(let ch in needed){
+    let left=needed[ch],indices=fil.tiles.map((t,i)=>({t,i})).filter(x=>x.t.ch===ch);
+    for(let {t,i} of indices){let n=Math.min(left,1+t.extra-fil.used[i]);fil.used[i]+=n;left-=n;if(!left)break}
+  }
+  fil.revealed.push(w);fil.selected=[];renderFil();showStatus("filStatus",`Réponse révélée : ${w}.`);
+};
+
+/* MOTS MÊLÉS: sélection par glisser, puis validation explicite. */
+let search={};
+function makeSearchBoard(words,R=12,C=12){let a=Array(R*C).fill(""),paths=[],dirs=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];for(let word of words){let placed=false;for(let tries=0;tries<1200&&!placed;tries++){let [dr,dc]=dirs[rand(dirs.length)],r=rand(R),c=rand(C),er=r+dr*(word.length-1),ec=c+dc*(word.length-1);if(er<0||er>=R||ec<0||ec>=C)continue;let path=Array.from({length:word.length},(_,i)=>(r+dr*i)*C+c+dc*i);if(path.every((id,i)=>!a[id]||a[id]===word[i])){path.forEach((id,i)=>a[id]=word[i]);paths.push({word,path});placed=true}}if(!placed)return makeSearchBoard(words,R,C)}let filler="AEIOURSTNLMHDCYBGKP";a=a.map(x=>x||filler[rand(filler.length)]);return {a,paths,R,C}}
+function buildSearch(){let key=$("searchTheme").value,words=shuffle(THEMES[key].words);let b=makeSearchBoard(words);search={...b,key,found:[],colors:{},selected:[],dragging:false,color:"#e8c978"};renderSearch();showStatus("searchStatus","Fais glisser ton doigt sur les lettres d'un mot, puis valide la sélection.");}
+function renderSearch(){let el=$("searchBoard");el.innerHTML="";el.style.gridTemplateColumns=`repeat(${search.C},minmax(0,1fr))`;search.a.forEach((ch,i)=>{let b=document.createElement("button");b.type="button";b.className="cell";b.textContent=ch;b.dataset.i=i;b.style.background=search.colors[i]||"";if(search.selected.includes(i))b.classList.add("selected");if(search.found.some(f=>f.path.includes(i)))b.classList.add("found");b.setAttribute("aria-label",`Lettre ${ch}, case ${i+1}`);el.append(b)});$("searchList").innerHTML=search.words.map((w,i)=>{let done=search.found.some(x=>x.word===w);return `<div class="wordrow"><span>Mot ${i+1}</span><strong>${w.length} lettres</strong><small>${done?"Validé ✓":"À trouver"}</small></div>`}).join("");$("searchProgress").style.width=(search.found.length/5*100)+"%";}
+function indexAtPoint(x,y){let el=document.elementFromPoint(x,y)?.closest("#searchBoard [data-i]");return el?+el.dataset.i:null}
+function linePath(a,b){let r1=Math.floor(a/search.C),c1=a%search.C,r2=Math.floor(b/search.C),c2=b%search.C,dr=r2-r1,dc=c2-c1;if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;let n=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc),out=[];for(let k=0;k<=n;k++)out.push((r1+sr*k)*search.C+c1+sc*k);return out}
+$("searchBoard").addEventListener("pointerdown",e=>{let i=indexAtPoint(e.clientX,e.clientY);if(i===null)return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}search.dragging=true;search.selected=[i];});
+$("searchBoard").addEventListener("pointermove",e=>{if(!search.dragging)return;let i=indexAtPoint(e.clientX,e.clientY);if(i===null)return;let path=linePath(search.selected[0],i);if(path)search.selected=path;renderSearch()});
+window.addEventListener("pointerup",()=>{if(search.dragging){search.dragging=false;renderSearch()}});
+function validateSearch(){if(!search.selected.length)return showStatus("searchStatus","Sélectionne un mot avant de valider.");let selected=search.selected,match=search.paths.find(p=>p.path.length===selected.length&&(p.path.join(",")===selected.join(",")||p.path.slice().reverse().join(",")===selected.join(",")));if(!match)return showStatus("searchStatus","Cette sélection ne correspond pas à un mot de la grille. Essaie un autre alignement.");if(search.found.some(x=>x.word===match.word)){showStatus("searchStatus","Ce mot est déjà validé.");return}match.path.forEach(i=>search.colors[i]=search.color);search.found.push(match);search.selected=[];renderSearch();showStatus("searchStatus",`Sélection validée ! ${search.found.length}/5 mots trouvés.`);if(search.found.length===5)showStatus("searchStatus","Bravo ! Tous les mots de cette grille sont validés.");}
+$("searchValidate").onclick=validateSearch;$("searchClear").onclick=()=>{search.selected=[];renderSearch();showStatus("searchStatus","Sélection effacée.")};$("searchNew").onclick=buildSearch;
+$("palette").querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{search.color=b.dataset.color;$("palette").querySelectorAll(".swatch").forEach(x=>x.classList.toggle("active",x===b))});
+
+/* MOTS CROISÉS: générateur de mots réellement entrecroisés + validation de chaque entrée. */
+const crossword={};
+let cross={};
+function placeCrossword(words){const N=19;for(let attempt=0;attempt<80;attempt++){let order=shuffle(words).sort((a,b)=>b.length-a.length),g=Array.from({length:N},()=>Array(N).fill("#")),placed=[];
+function valid(w,r,c,dir){let dr=dir==="D"?1:0,dc=dir==="A"?1:0,er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(r<1||c<1||er>=N-1||ec>=N-1)return false;if(g[r-dr]?.[c-dc]!=="#"||g[er+dr]?.[ec+dc]!=="#")return false;let crossN=0;for(let i=0;i<w.length;i++){let rr=r+dr*i,cc=c+dc*i,ch=g[rr][cc];if(ch!=="#"&&ch!==w[i])return false;if(ch===w[i])crossN++;if(ch==="#"){if(dir==="A"&&(g[rr-1][cc]!=="#"||g[rr+1][cc]!=="#"))return false;if(dir==="D"&&(g[rr][cc-1]!=="#"||g[rr][cc+1]!=="#"))return false}}return placed.length===0||crossN>0}
+function put(w,r,c,dir){let dr=dir==="D"?1:0,dc=dir==="A"?1:0;for(let i=0;i<w.length;i++)g[r+dr*i][c+dc*i]=w[i];placed.push({word:w,r,c,dir})}
+put(order[0],9,Math.floor((N-order[0].length)/2),"A");
+function recurse(k){if(k===order.length)return true;let w=order[k],opts=[];for(let p of placed){let pdr=p.dir==="D"?1:0,pdc=p.dir==="A"?1:0;for(let i=0;i<p.word.length;i++)for(let j=0;j<w.length;j++)if(p.word[i]===w[j]){let r=p.r+pdr*i-(p.dir==="A"?j:0),c=p.c+pdc*i-(p.dir==="D"?j:0),dir=p.dir==="A"?"D":"A";if(valid(w,r,c,dir))opts.push({r,c,dir})}}for(let o of shuffle(opts)){put(w,o.r,o.c,o.dir);if(recurse(k+1))return true;placed.pop();let dr=o.dir==="D"?1:0,dc=o.dir==="A"?1:0;for(let i=0;i<w.length;i++){let rr=o.r+dr*i,cc=o.c+dc*i;if(!placed.some(p=>{let pdr=p.dir==="D"?1:0,pdc=p.dir==="A"?1:0;return Array.from({length:p.word.length},(_,j)=>[p.r+pdr*j,p.c+pdc*j]).some(([x,y])=>x===rr&&y===cc)}))g[rr][cc]="#"}}return false}
+if(recurse(1)){let minR=N,maxR=0,minC=N,maxC=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(g[r][c]!=="#"){minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c)}return {grid:g.slice(minR,maxR+1).map(row=>row.slice(minC,maxC+1)),entries:placed.map(p=>({...p,r:p.r-minR,c:p.c-minC}))}}}return null}
+function buildCross(){let key=$("crossTheme").value,words=THEMES[key].words,layout=placeCrossword(words);if(!layout){showStatus("crossStatus","Impossible de générer cette grille. Appuie sur Nouvelle grille.");return}cross={key,...layout,values:layout.grid.map(row=>row.map(ch=>ch==="#"?"#":"")),validated:[]};renderCross();showStatus("crossStatus","Complète les cinq définitions puis valide chaque mot ou la grille entière.");}
+function renderCross(){let el=$("crossGrid"),R=cross.grid.length,C=cross.grid[0].length;el.innerHTML="";el.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;let startMap=new Map();cross.entries.forEach((p,i)=>startMap.set(`${p.r},${p.c}`,i+1));for(let r=0;r<R;r++)for(let c=0;c<C;c++){let d=document.createElement("div"),block=cross.grid[r][c]==="#";d.className="crosscell"+(block?" block":"");if(!block){let n=startMap.get(`${r},${c}`);if(n){let span=document.createElement("span");span.className="num";span.textContent=n;d.append(span)}let inp=document.createElement("input");inp.maxLength=1;inp.autocomplete="off";inp.value=cross.values[r][c];inp.dataset.r=r;inp.dataset.c=c;inp.setAttribute("aria-label",`Case ${r+1}, ${c+1}`);inp.oninput=()=>{let v=norm(inp.value).slice(-1);cross.values[r][c]=v;inp.value=v;if(v){let all=[...el.querySelectorAll("input")],idx=all.indexOf(inp);all[idx+1]?.focus()}};d.append(inp)}el.append(d)}
+$("crossClues").innerHTML="<h3>Définitions</h3>"+cross.entries.map((p,i)=>{let source=THEMES[cross.key],ix=source.words.indexOf(p.word),done=cross.validated.includes(p.word);return `<div class="clue ${done?"done":""}" data-i="${i}"><div class="cluehead"><b>${i+1}. ${p.dir==="A"?"→":"↓"} · ${p.word.length} lettres</b><button type="button" data-validate="${i}">${done?"Validé ✓":"Valider"}</button></div><div>${source.clues[ix]}</div></div>`}).join("");$("crossProgress").style.width=(cross.validated.length/5*100)+"%";}
+function readEntry(p){let out="";for(let i=0;i<p.word.length;i++)out+=cross.values[p.r+(p.dir==="D"?i:0)][p.c+(p.dir==="A"?i:0)];return out}
+function validateEntry(i){let p=cross.entries[i],got=readEntry(p);if(got!==p.word){showStatus("crossStatus",`La réponse ${i+1} n'est pas encore correcte. Vérifie les lettres (${p.word.length} cases).`);return false}if(!cross.validated.includes(p.word))cross.validated.push(p.word);renderCross();showStatus("crossStatus",`Définition ${i+1} validée !`);return true}
+$("crossClues").onclick=e=>{let btn=e.target.closest("[data-validate]");if(btn){validateEntry(+btn.dataset.validate);return}let clue=e.target.closest(".clue");if(!clue)return;let p=cross.entries[+clue.dataset.i],input=[...$("crossGrid").querySelectorAll("input")].find(x=>+x.dataset.r===p.r&&+x.dataset.c===p.c);input?.focus();};
+$("crossValidate").onclick=()=>{let n=0;cross.entries.forEach((p,i)=>{if(readEntry(p)===p.word){if(!cross.validated.includes(p.word))cross.validated.push(p.word);n++}});renderCross();showStatus("crossStatus",n===5?"Bravo ! Les cinq mots croisés sont corrects.":`${n}/5 réponses correctes. Corrige les autres définitions puis valide à nouveau.`)};
+$("crossClear").onclick=()=>{cross.values=cross.values.map(row=>row.map(v=>v==="#"?"#":""));cross.validated=[];renderCross();showStatus("crossStatus","Grille effacée.")};
+$("crossReveal").onclick=()=>{cross.entries.forEach(p=>{for(let i=0;i<p.word.length;i++)cross.values[p.r+(p.dir==="D"?i:0)][p.c+(p.dir==="A"?i:0)]=p.word[i]});cross.validated=cross.entries.map(p=>p.word);renderCross();showStatus("crossStatus","Les réponses ont été affichées.")};
+$("crossNew").onclick=buildCross;
+for(let id of ["filTheme","searchTheme","crossTheme"])$(id).onchange=id==="filTheme"?buildFil:id==="searchTheme"?buildSearch:buildCross;
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".game").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
-buildFil();buildSearch();buildCross();
-</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+fillThemes();buildFil();buildSearch();buildCross();
+</script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
